@@ -1840,7 +1840,7 @@ function openModal(i) {
   $("#mTitle").textContent = p.title;
   $("#mDesc").textContent = p.desc;
   $("#mList").innerHTML = p.points.map((x) => `<li>${x}</li>`).join("");
-  $("#mLinks").innerHTML = [...p.links, { text: "Project page", url: $(`.card[data-id="${i}"]`).href }]
+  $("#mLinks").innerHTML = p.links
     .map((l) =>
       l.url
         ? `<a class="btn primary" href="${l.url}" target="_blank" rel="noopener">${l.text}</a>`
