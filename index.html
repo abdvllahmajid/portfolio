@@ -336,6 +336,12 @@ nav {
   transform: translate(3px, 3px);
   box-shadow: 0 0 0 var(--edge);
 }
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 2px 2px 0 var(--edge);
+}
 
 .code-wrap {
   position: relative;
@@ -677,6 +683,10 @@ nav {
 }
 .tag.wip {
   background: var(--lime);
+  color: #15130f;
+}
+.tag.approval {
+  background: #22c55e;
   color: #15130f;
 }
 .tag {
@@ -1390,8 +1400,22 @@ footer {
               </p>
               <div class="tags">
                 <span class="tag wip">In development</span>
+                <span class="tag approval">Needs Government Approval</span>
                 <span class="tag">Mobile</span>
                 <span class="tag">Offline</span>
+              </div>
+              <span class="more">View details</span>
+            </a>
+            <a class="card" href="/projects/super-games.html" data-cat="web mobile" data-id="4">
+              <h3>Super Games</h3>
+              <p>
+                A cross-platform multiplayer gaming platform turning smartphones into wireless
+                controllers and laptops or TVs into shared gaming screens.
+              </p>
+              <div class="tags">
+                <span class="tag wip">In development</span>
+                <span class="tag">Cross-platform</span>
+                <span class="tag">Multiplayer</span>
               </div>
               <span class="more">View details</span>
             </a>
@@ -1587,7 +1611,7 @@ const projects = [
     points: [
       "Covers Green Bus routes in Sahiwal and related trip info",
       "Works offline, so riders can check it anywhere",
-      "Status: in development, more features on the way",
+      "Status: in development — needs government approval",
     ],
     links: [{ text: "Follow progress on GitHub", url: "https://github.com/abdvllahmajid" }],
   },
@@ -1608,6 +1632,18 @@ const projects = [
       "387,592 automated checks passed, and the AI filled the board in all 19 full test runs",
     ],
     links: [{ text: "Read the project report (PDF)", url: "snake-dsa-report.pdf" }],
+  },
+  {
+    title: "Super Games",
+    desc: "One Screen. Multiple Phones. Endless Fun. A cross-platform multiplayer gaming platform that turns smartphones into wireless controllers and laptops or TVs into shared gaming screens — bringing couch multiplayer to everyday devices without consoles or expensive controllers.",
+    points: [
+      "Role: Founder & Solo Developer · Status: In Development",
+      "Smartphone controllers through the SG Companion app",
+      "Local Wi-Fi and online multiplayer with QR code and room-code joining",
+      "Multiple competitive and collaborative mini-games",
+      "Real-time gameplay, leaderboards, and custom game modes and room settings",
+    ],
+    links: [{ text: "Application Report (PDF coming soon)" }],
   },
 ];
 
@@ -1775,7 +1811,9 @@ $$(".filter").forEach(
       $$(".filter").forEach((b) => b.classList.remove("on"));
       btn.classList.add("on");
       const f = btn.dataset.f;
-      $$(".card").forEach((c) => c.classList.toggle("hide", f !== "all" && c.dataset.cat !== f));
+      $$(".card").forEach((c) =>
+        c.classList.toggle("hide", f !== "all" && !c.dataset.cat.split(" ").includes(f)),
+      );
     }),
 );
 
@@ -1789,8 +1827,10 @@ function openModal(i) {
   $("#mDesc").textContent = p.desc;
   $("#mList").innerHTML = p.points.map((x) => `<li>${x}</li>`).join("");
   $("#mLinks").innerHTML = [...p.links, { text: "Project page", url: $(`.card[data-id="${i}"]`).href }]
-    .map(
-      (l) => `<a class="btn primary" href="${l.url}" target="_blank" rel="noopener">${l.text}</a>`,
+    .map((l) =>
+      l.url
+        ? `<a class="btn primary" href="${l.url}" target="_blank" rel="noopener">${l.text}</a>`
+        : `<button class="btn" type="button" disabled title="PDF coming soon">${l.text}</button>`,
     )
     .join("");
   modal.classList.add("open");
