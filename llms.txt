@@ -14,7 +14,7 @@
 ## Projects
 
 - [Super Games](https://abdullah.devs.li/projects/super-games.html): Cross-platform multiplayer gaming platform ("One Screen. Multiple Phones. Endless Fun.") founded and developed solo by Abdullah Majid. Turns smartphones into wireless controllers via the SG Companion app and laptops or TVs into shared gaming screens over local Wi-Fi and online multiplayer. Status: in development.
-- [Green Bus Tracker, Sahiwal](https://abdullah.devs.li/projects/green-bus-tracker.html): Offline mobile app for finding Green Bus routes and stops around Sahiwal without an internet connection. Status: in development, needs government approval.
+- [Green Bus Tracker, Sahiwal](https://abdullah.devs.li/projects/green-bus-tracker.html): Planned offline mobile app for finding Green Bus routes and stops around Sahiwal without an internet connection. Status: planned, needs government approval.
 - [Talent Bridge](https://abdullah.devs.li/projects/talent-bridge.html): Desktop job portal built in Core Java, Swing, and MySQL with Job Seeker, Employer, and Admin dashboards, custom Graphics2D charts, and JDBC. [Project Report (PDF)](https://abdullah.devs.li/talent-bridge-report.pdf)
 - [Snake++](https://abdullah.devs.li/projects/snake-plus-plus.html): Desktop Snake game built in C++17 with raylib featuring Classic, Timed, 2 Players, and AI Mode (BFS + Hamiltonian cycle shortcuts + interactive AI lab), passing 387,592 automated checks. [Project Report (PDF)](https://abdullah.devs.li/snake-dsa-report.pdf)
 - [Itemsfolio](https://abdullah.devs.li/projects/itemsfolio.html): Local web store for Sahiwal featuring fashion and wearables, home decor, and tech accessories. Live store: https://itemsfolio.ai.studio/
